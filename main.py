@@ -172,8 +172,22 @@ def analyze_and_generate(article, model_name):
         # --- FIX ENDS HERE ---
 
     except Exception as e:
+        error_msg = str(e)
+
+    if "429" in error_msg:
+        st.warning(
+            "⚠️ AI quota reached. The Gemini free-tier limit has been exceeded. Please try again later."
+        )
+
+    elif "503" in error_msg:
+        st.warning(
+            "⚠️ Gemini service is temporarily unavailable. Please try again in a few minutes."
+        )
+
+    else:
         st.error(f"AI Processing Error: {e}")
-        return None
+
+    return None
     
 # --- SIDEBAR ---
 with st.sidebar:
